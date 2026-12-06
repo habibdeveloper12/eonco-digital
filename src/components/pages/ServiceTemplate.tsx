@@ -3,7 +3,7 @@ import { Check, Minus, ArrowRight } from "lucide-react";
 import type { Service } from "@/content/services";
 import type { Project } from "@/lib/wordpress";
 import { ConsultCta } from "../home/ConsultCta";
-import { WhyUs } from "../home/WhyUs";
+import { WhyChooseUs } from "../home/HomeSections";
 import { Eyebrow } from "../ui/Eyebrow";
 import { Reveal } from "../ui/Reveal";
 import { cn } from "../ui/cn";
@@ -14,20 +14,43 @@ import { PageHero } from "./PageHero";
 import { RichContent } from "./RichContent";
 import { SectionHeader } from "./SectionHeader";
 
+/** Buttons whose label starts with "Book" go to the calendar; everything else to the project form. */
+const ctaHref = (label: string, slug: string) => (/^book/i.test(label) ? "/schedule-meeting" : `/start-a-project?service=${slug}`);
+
+/** Bullet list (items without a description). */
+function Checklist({ items, dark }: { items: { title: string }[]; dark?: boolean }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2">
+      {items.map((it, i) => (
+        <Reveal as="li" key={it.title} delay={(i % 2) * 0.05} className={cn("flex gap-3 rounded-[16px] border p-5 text-[16px] leading-[1.5]", dark ? "border-white/10 bg-white/[0.04] text-white/85" : "border-line bg-white text-navy")}>
+          <span className="mt-[2px] grid size-6 shrink-0 place-items-center rounded-full bg-brand text-white">
+            <Check className="size-[14px]" strokeWidth={2.5} />
+          </span>
+          {it.title}
+        </Reveal>
+      ))}
+    </ul>
+  );
+}
+
 export function ServiceTemplate({ s, related }: { s: Service; related: Project[] }) {
+  const c = s.copy ?? {};
+  const heroCta = c.heroCta ?? "Get a quote";
+  const problemsAreBullets = s.problems.length > 0 && s.problems.every((p) => !p.text);
+  const startingAreBullets = s.starting.length > 0 && s.starting.every((p) => !p.text);
   return (
     <>
       <PageHero
         eyebrow={s.group === "hubspot" ? "HubSpot Services" : "Digital Services"}
         title={s.heroTitle}
         text={s.heroText}
-        primary={{ label: "Get a quote", href: `/start-a-project?service=${s.slug}` }}
-        secondary={s.packages.length ? { label: "See all packages", href: "#packages" } : undefined}
+        primary={{ label: heroCta, href: ctaHref(heroCta, s.slug) }}
+        secondary={s.packages.length ? { label: c.packagesTitle ? "See engagement options" : "See packages", href: "#packages" } : ctaHref(heroCta, s.slug) === "/schedule-meeting" ? { label: "Contact our team", href: "/contact" } : { label: "Book a free consultation", href: "/schedule-meeting" }}
         visual={<ServiceHeroVisual icon={s.icon} label={s.name} image={s.image} imageAlt={s.imageAlt} />}
       />
 
       {/* Intro */}
-      <section className="py-[80px]">
+      {s.intro.title && <section className="py-[80px]">
         <div className="container-narrow gutter grid gap-10 lg:grid-cols-[1fr_1fr]">
           <Reveal>
             <Eyebrow>Overview</Eyebrow>
@@ -41,7 +64,7 @@ export function ServiceTemplate({ s, related }: { s: Service; related: Project[]
             ))}
           </Reveal>
         </div>
-      </section>
+      </section>}
 
       {/* In depth: long-form content written in the WordPress editor */}
       {s.html && (
@@ -53,25 +76,53 @@ export function ServiceTemplate({ s, related }: { s: Service; related: Project[]
       )}
 
       {/* Problems */}
-      {s.problems.length > 0 && <section className="py-[80px]">
-        <div className="container-narrow gutter">
-          <SectionHeader eyebrow="The problem" title={`Why ${s.name}`} accent="Projects Stall" text="Most teams do not fail because of the software. They fail because of the four gaps below." />
-          <div className="mt-12 grid gap-4 md:grid-cols-2">
-            {s.problems.map((p, i) => (
-              <Reveal key={p.title} delay={(i % 2) * 0.08}>
-                <article className="group h-full rounded-[20px] border-[0.8px] border-line-2 bg-cloud p-8 transition-colors hover:bg-white">
-                  <span className="font-display text-[56px] font-bold leading-none text-brand/15 transition-colors group-hover:text-brand">0{i + 1}</span>
-                  <h3 className="mt-4 font-display text-[24px] font-medium text-navy">{p.title}</h3>
-                  <p className="mt-3 text-[16px] leading-[1.6] text-body">{p.text}</p>
-                </article>
+      {(s.problems.length > 0 || c.problemsText) && (
+        <section className="py-[80px]">
+          <div className="container-narrow gutter">
+            {c.problemsTitle ? (
+              <SectionHeader eyebrow="The challenge" title={c.problemsTitle} text={c.problemsText} />
+            ) : (
+              <SectionHeader eyebrow="The problem" title={`Why ${s.name}`} accent="Projects Stall" text="Most teams do not fail because of the software. They fail because of the four gaps below." />
+            )}
+            {problemsAreBullets ? (
+              <div className="mx-auto mt-12 max-w-[920px]">
+                <Checklist items={s.problems} />
+              </div>
+            ) : (
+              s.problems.length > 0 && (
+                <div className="mt-12 grid gap-4 md:grid-cols-2">
+                  {s.problems.map((p, i) => (
+                    <Reveal key={p.title} delay={(i % 2) * 0.08}>
+                      <article className="group h-full rounded-[20px] border-[0.8px] border-line-2 bg-cloud p-8 transition-colors hover:bg-white">
+                        <span className="font-display text-[56px] font-medium leading-none text-brand/15 transition-colors group-hover:text-brand">0{i + 1}</span>
+                        <h3 className="mt-4 font-display text-[24px] font-medium text-navy">{p.title}</h3>
+                        <p className="mt-3 text-[16px] leading-[1.6] text-body">{p.text}</p>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
+              )
+            )}
+            {c.problemsClosing && (
+              <Reveal className="mx-auto mt-10 max-w-[720px] text-center">
+                <p className="font-display text-[22px] font-medium leading-[1.35] text-navy">{c.problemsClosing}</p>
               </Reveal>
-            ))}
+            )}
           </div>
-        </div>
-      </section>}
+        </section>
+      )}
 
       {/* Starting points */}
-      {s.starting.length > 0 && <section className="py-[80px]">
+      {startingAreBullets && (
+        <section className="bg-navy py-[80px] text-white">
+          <div className="container-narrow gutter grid gap-10 lg:grid-cols-[360px_1fr]">
+            <SectionHeader dark align="left" eyebrow="Is it a fit?" title={c.startingTitle ?? "Who This Is For"} />
+            <Checklist items={s.starting} dark />
+          </div>
+        </section>
+      )}
+      {/* Starting points */}
+      {s.starting.length > 0 && !startingAreBullets && <section className="py-[80px]">
         <div className="container-narrow gutter">
           <SectionHeader eyebrow="Your situation" title="Where Are You" accent="Starting From?" />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -116,14 +167,18 @@ export function ServiceTemplate({ s, related }: { s: Service; related: Project[]
       {/* Types */}
       {s.types.length > 0 && <section className="bg-cream-3 pb-[80px]">
         <div className="container-narrow gutter">
-          <SectionHeader eyebrow="What we deliver" title={`Types of ${s.name}`} accent="Services We Offer" />
+          {c.typesTitle ? (
+            <SectionHeader eyebrow="What we deliver" title={c.typesTitle} text={c.typesText} />
+          ) : (
+            <SectionHeader eyebrow="What we deliver" title={`Types of ${s.name}`} accent="Services We Offer" />
+          )}
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {s.types.map((t, i) => (
               <Reveal key={t.title} delay={(i % 3) * 0.06}>
                 <article className="group h-full rounded-[20px] border-[0.8px] border-line bg-white p-7 transition-colors duration-300 hover:border-brand/40">
                   <span className="block h-[3px] w-10 rounded-full bg-brand transition-[width] duration-500 group-hover:w-20" />
                   <h3 className="mt-5 font-display text-[22px] font-medium text-navy">{t.title}</h3>
-                  <p className="mt-2 text-[15px] leading-[1.55] text-body">{t.text}</p>
+                  {t.text && <p className="mt-2 text-[15px] leading-[1.55] text-body">{t.text}</p>}
                 </article>
               </Reveal>
             ))}
@@ -180,16 +235,20 @@ export function ServiceTemplate({ s, related }: { s: Service; related: Project[]
       {s.process.length > 0 && <section className="py-[80px]">
         <div className="container-narrow gutter grid gap-12 lg:grid-cols-[360px_1fr]">
           <div className="lg:sticky lg:top-[120px] lg:self-start">
-            <SectionHeader align="left" eyebrow="Process" title={`Our ${s.name}`} accent="Process" text="Six stages, each with a clear output you sign off before we move on." />
+            {c.processTitle ? (
+              <SectionHeader align="left" eyebrow="Process" title={c.processTitle} />
+            ) : (
+              <SectionHeader align="left" eyebrow="Process" title={`Our ${s.name}`} accent="Process" text="Six stages, each with a clear output you sign off before we move on." />
+            )}
           </div>
           <ol className="relative space-y-4 before:absolute before:bottom-6 before:left-[27px] before:top-6 before:w-px before:bg-line">
             {s.process.map((p, i) => (
               <Reveal as="li" key={p.title} delay={0.04 * i}>
                 <div className="relative flex gap-6 rounded-[20px] border-[0.8px] border-line bg-white p-6">
-                  <span className="relative z-10 grid size-[56px] shrink-0 place-items-center rounded-full bg-brand font-display text-[20px] font-bold text-white">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3 className="font-display text-[22px] font-medium text-navy">{p.title}</h3>
-                    <p className="mt-2 text-[16px] leading-[1.55] text-body">{p.text}</p>
+                  <span className="relative z-10 grid size-[56px] shrink-0 place-items-center rounded-full bg-brand font-display text-[20px] font-medium text-white">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="self-center">
+                    <h3 className={cn("font-display font-medium text-navy", p.title.length > 80 ? "text-[18px] leading-[1.5]" : "text-[22px]")}>{p.title}</h3>
+                    {p.text && <p className="mt-2 text-[16px] leading-[1.55] text-body">{p.text}</p>}
                   </div>
                 </div>
               </Reveal>
@@ -198,51 +257,44 @@ export function ServiceTemplate({ s, related }: { s: Service; related: Project[]
         </div>
       </section>}
 
-      {/* Packages */}
-      {s.packages.length > 0 && <section id="packages" className="scroll-mt-24 bg-cloud py-[100px]">
-        <div className="container-narrow gutter">
-          <SectionHeader eyebrow="Packages" title={`${s.name}`} accent="Cost & Packages" />
-          <div className="mt-12 grid gap-5 lg:grid-cols-3">
-            {s.packages.map((pk, i) => (
-              <Reveal key={pk.name} delay={i * 0.08}>
-                <article className={cn("flex h-full flex-col rounded-[20px] border-[0.8px] p-6", i === 1 ? "border-brand bg-white shadow-card" : "border-line-2 bg-cloud")}>
-                  <div className="rounded-[10px] bg-white p-6">
-                    <div className="flex items-center justify-between">
-                      <h3 className="font-display text-[24px] font-medium text-navy">{pk.name}</h3>
-                      {i === 1 && <span className="rounded-full bg-brand px-3 py-1 text-[12px] font-bold uppercase text-white">Popular</span>}
-                    </div>
-                    <p className="mt-3 flex items-end gap-1">
-                      <span className="font-display text-[48px] font-medium leading-none text-navy sm:text-[56px]">{pk.price}</span>
-                      <span className="pb-2 text-[16px] text-navy">{pk.unit}</span>
-                    </p>
-                  </div>
-                  <p className="mt-5 text-[16px] font-semibold text-navy">{pk.timeline}</p>
-                  <ul className="mt-5 space-y-5">
-                    {pk.items.map((it) => (
-                      <li key={it.title} className="flex gap-3">
-                        <span className="mt-1 grid size-6 shrink-0 place-items-center rounded-full bg-brand text-white">
-                          <Check className="size-[14px]" />
-                        </span>
-                        <div>
-                          <p className="font-display text-[19px] font-bold leading-[1.2] text-navy">{it.title}</p>
-                          <p className="mt-1 text-[15px] leading-[1.5] text-body">{it.text}</p>
-                        </div>
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    href={`/start-a-project?service=${s.slug}&package=${pk.name.toLowerCase()}`}
-                    className={cn("mt-8 inline-flex h-[52px] items-center justify-center rounded-full text-[16px] font-medium transition-colors", i === 1 ? "bg-brand text-white hover:bg-brand-600" : "border border-navy/20 text-navy hover:border-brand hover:text-brand")}
-                  >
-                    Choose {pk.name}
-                  </Link>
-                </article>
-              </Reveal>
-            ))}
+      {/* Engagement options (no public prices: every project is quoted on scope) */}
+      {s.packages.length > 0 && (
+        <section id="packages" className="scroll-mt-24 bg-cloud py-[100px]">
+          <div className="container-narrow gutter">
+            <SectionHeader eyebrow="How we work together" title={c.packagesTitle ?? `${s.name}`} accent={c.packagesTitle ? undefined : "Engagement Options"} text="Pricing depends on the scope of work, complexity and ongoing support requirements. Contact us for a customized quotation." />
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {s.packages.map((pk, i) => (
+                <Reveal key={pk.name} delay={i * 0.08}>
+                  <article className={cn("flex h-full flex-col rounded-[20px] border p-6", i === 1 ? "border-brand/40 bg-white shadow-card" : "border-line bg-white")}>
+                    <span className="font-heading text-[13px] tabular-nums text-muted">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="mt-2 font-display text-[24px] font-medium text-navy">{pk.name}</h3>
+                    {pk.timeline && <p className="mt-2 text-[15px] text-body">{pk.timeline}</p>}
+                    <ul className="mt-5 space-y-4">
+                      {pk.items.map((it) => (
+                        <li key={it.title} className="flex gap-3">
+                          <span className="mt-[2px] grid size-6 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
+                            <Check className="size-[14px]" strokeWidth={2.5} />
+                          </span>
+                          <div>
+                            <p className={cn("leading-[1.45] text-navy", it.text ? "font-display text-[18px] font-medium" : "text-[15px]")}>{it.title}</p>
+                            {it.text && <p className="mt-1 text-[15px] leading-[1.5] text-body">{it.text}</p>}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      href={`/start-a-project?service=${s.slug}&package=${encodeURIComponent(pk.name.toLowerCase())}`}
+                      className={cn("mt-8 inline-flex h-[50px] items-center justify-center rounded-full text-[16px] font-medium transition-colors", i === 1 ? "bg-brand text-white hover:bg-brand-600" : "border border-navy/20 text-navy hover:border-brand hover:text-brand")}
+                    >
+                      Request a quote
+                    </Link>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
           </div>
-          <p className="mt-6 text-center text-[13px] text-muted">Prices in USD and indicative. Final pricing is confirmed after discovery.</p>
-        </div>
-      </section>}
+        </section>
+      )}
 
       {/* Featured works */}
       {related.length > 0 && <section className="bg-navy py-[90px]">
@@ -258,7 +310,7 @@ export function ServiceTemplate({ s, related }: { s: Service; related: Project[]
         </div>
       </section>}
 
-      <WhyUs />
+      <WhyChooseUs />
 
       {/* FAQ */}
       {s.faqs.length > 0 && <section className="bg-white py-[80px]">
@@ -268,7 +320,11 @@ export function ServiceTemplate({ s, related }: { s: Service; related: Project[]
         </div>
       </section>}
 
-      <ConsultCta title={["Start Your ", s.name, " with Us"]} />
+      {c.closingTitle ? (
+        <ConsultCta heading={c.closingTitle} text={c.closingText} primary={{ label: c.closingCta ?? heroCta, href: ctaHref(c.closingCta ?? heroCta, s.slug) }} secondary={ctaHref(c.closingCta ?? heroCta, s.slug) === "/schedule-meeting" ? { label: "Contact our team", href: "/contact" } : { label: "Book a free consultation", href: "/schedule-meeting" }} />
+      ) : (
+        <ConsultCta title={["Start Your ", s.name, " with Us"]} />
+      )}
     </>
   );
 }

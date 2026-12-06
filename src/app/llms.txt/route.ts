@@ -18,13 +18,12 @@ export async function GET() {
   const services = allServices.filter((s) => !s.seo?.noindex);
   const industries = allIndustries.filter((i) => !i.seo?.noindex);
   const homeFaqs = settings.home.faqs?.length ? settings.home.faqs : defaultFaqs;
-  const fmt = (p: string) => (/custom/i.test(p) ? "custom quote" : `from ${p.replace("+", "")}${/\/mo/.test(p) ? "" : " per project"}`);
 
   const body = `# ${site.name}
 
 > ${site.description}
 
-${site.name} is a HubSpot-focused growth agency serving growing companies in Australia, the United States, the United Kingdom and Europe. One in-house team handles strategy, build, launch and ongoing support.
+${site.name} is a HubSpot-focused growth agency helping businesses build, optimize, and automate their customer management and sales processes with HubSpot, supporting businesses across the USA, UK, Canada, and Australia through remote collaboration. Pricing depends on scope and is quoted per project.
 
 - Website: ${site.url}
 - Email: ${settings.email}${settings.phone ? `\n- Phone: ${settings.phone}` : ""}
@@ -33,7 +32,7 @@ ${site.name} is a HubSpot-focused growth agency serving growing companies in Aus
 
 ## Services
 
-${services.map((s) => `- [${s.name}](${site.url}/${s.slug}): ${s.blurb}${s.packages[0] ? ` Starter package ${fmt(s.packages[0].price)} (${s.packages[0].timeline.replace("Timeline: ", "").toLowerCase()}).` : ""}`).join("\n")}
+${services.map((s) => `- [${s.name}](${site.url}/${s.slug}): ${s.blurb}`).join("\n")}
 
 ## Industries
 

@@ -130,7 +130,7 @@ export async function GET(req: Request) {
     settings: {
       hero_lines: "Growth Runs\non Systems.\nWe Build Them.",
       hero_text:
-        "We design, build and run HubSpot systems for growing companies in Australia, the US, the UK and Europe: CRM, integrations, websites and the automation that connects them.",
+        "We help businesses build, optimize, and automate their customer management and sales processes with HubSpot.",
       faqs: homeFaqs.map((f) => ({ q: f.q, a: f.a })),
     },
   };

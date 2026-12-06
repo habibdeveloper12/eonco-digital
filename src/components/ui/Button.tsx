@@ -17,8 +17,8 @@ type Props = {
  */
 export function Button({ href, children, variant = "primary", size = "md", className, external }: Props) {
   const cls = cn(
-    "group/btn relative inline-flex items-center justify-center overflow-hidden whitespace-nowrap rounded-[99px] font-medium transition-[background-color,color,box-shadow] duration-300",
-    size === "md" ? "h-[55px] px-[45px] text-[18px]" : "h-[44px] px-[28px] text-[15px]",
+    "group/btn relative inline-flex items-center justify-center overflow-hidden text-center leading-tight sm:whitespace-nowrap rounded-[99px] font-medium transition-[background-color,color,box-shadow] duration-300",
+    size === "md" ? "min-h-[52px] max-w-full px-6 py-3 text-[16px] sm:h-[55px] sm:py-0 sm:px-[45px] sm:text-[18px]" : "h-[44px] max-w-full px-5 text-[15px] sm:px-[28px]",
     variant === "primary" && "bg-brand text-white hover:bg-brand-600",
     variant === "outline" && "border-[1.6px] border-brand text-brand hover:bg-brand hover:text-white",
     variant === "dark" && "bg-navy text-white hover:bg-navy-2",

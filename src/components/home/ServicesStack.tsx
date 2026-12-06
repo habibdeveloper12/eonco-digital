@@ -5,7 +5,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef } from "react";
+import { servicesIntro } from "@/content/home";
 import { homeServices } from "@/content/services";
+import { TalkLine } from "./TalkLine";
 import { Eyebrow } from "../ui/Eyebrow";
 import { Reveal } from "../ui/Reveal";
 import { SplitText } from "../ui/SplitText";
@@ -40,13 +42,13 @@ const header = (
   <div className="grid gap-6 lg:grid-cols-2 lg:gap-5">
     <div>
       <Reveal>
-        <Eyebrow>Top services</Eyebrow>
+        <Eyebrow>{servicesIntro.eyebrow}</Eyebrow>
       </Reveal>
-      <SplitText className="text-section mt-4 text-navy" lines={[{ text: "All-in-One" }, { text: "Growth Solutions", accent: true }]} />
+      <SplitText className="text-section-sm mt-4 text-navy" lines={[{ text: servicesIntro.title[0] }, { text: servicesIntro.title[1], accent: true }]} />
     </div>
     <Reveal delay={0.1}>
       <p className="text-lead text-body lg:pt-[38px]">
-        We build the systems that power revenue, improve customer experience and remove operational bottlenecks. From HubSpot implementation to custom websites, every service is engineered for measurable growth.
+        {servicesIntro.text}
       </p>
     </Reveal>
   </div>
@@ -102,7 +104,7 @@ export function ServicesStack() {
   }, [n]);
 
   return (
-    <section className="bg-white">
+    <section id="services" className="scroll-mt-20 bg-white">
       {/* Desktop: pinned card stack */}
       <div ref={pin} className="hidden h-screen min-h-[760px] flex-col justify-center overflow-hidden motion-safe:lg:flex">
         <div className="container-x gutter">{header}</div>
@@ -143,6 +145,12 @@ export function ServicesStack() {
             </Reveal>
           ))}
         </div>
+        <div className="container-x gutter mt-12">
+          <TalkLine question={servicesIntro.closing} cta={servicesIntro.closingCta} />
+        </div>
+      </div>
+      <div className="hidden pb-16 motion-safe:lg:block">
+        <TalkLine question={servicesIntro.closing} cta={servicesIntro.closingCta} />
       </div>
     </section>
   );

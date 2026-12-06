@@ -41,7 +41,7 @@ export function LetterReveal({ text, className }: { text: string; className?: st
       {text.split("").map((ch, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden">
           <span data-line className="inline-block">
-            {ch === " " ? " " : ch}
+            {ch === " " ? " " : ch}
           </span>
         </span>
       ))}

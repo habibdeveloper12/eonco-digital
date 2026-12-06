@@ -24,7 +24,8 @@ export function Footer({ settings, columns: footerColumns = defaultColumns }: { 
           <div className="max-w-[560px]">
             <Logo />
             <p className="mt-6 text-[17px] leading-[1.55] text-body">
-              HubSpot specialists delivering implementation, RevOps, integrations, UI/UX and web development for growing teams.
+              <span className="block font-heading text-[19px] font-medium text-navy">Smarter CRM systems for growing businesses.</span>
+              <span className="mt-2 block">We help businesses build, optimize, and automate their operations with HubSpot.</span>
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {settings.socials.map((s) => (
@@ -159,6 +160,9 @@ export function Footer({ settings, columns: footerColumns = defaultColumns }: { 
             </Link>
           </div>
         </div>
+        <p className="mt-6 border-t border-line pt-5 text-center text-[12px] leading-[1.6] text-muted sm:text-left">
+          HubSpot is a registered trademark of HubSpot, Inc. Take Solution Today is an independent service provider and is not affiliated with or endorsed by HubSpot, Inc., unless otherwise stated.
+        </p>
       </div>
     </footer>
   );

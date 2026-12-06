@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/:path*", has: [{ type: "host", value: "www.takesolutiontoday.com" }], destination: "https://takesolutiontoday.com/:path*", permanent: true },
+      // Service renamed to match the website content document
+      { source: "/hubspot-onboarding", destination: "/hubspot-crm-implementation", permanent: true },
     ];
   },
   async headers() {

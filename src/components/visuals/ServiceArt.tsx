@@ -1,4 +1,4 @@
-import { BarChart3, Cable, Database, FileCode2, Globe, LayoutGrid, Mail, MousePointer2, Palette, PenTool, Plug, Send, Share2, Star, Users, Workflow, ArrowRightLeft, MonitorSmartphone } from "lucide-react";
+import { BarChart3, Bell, Cable, CalendarCheck, Database, FileCode2, Filter, Gauge, Globe, LayoutGrid, ListChecks, Mail, Megaphone, MousePointer2, Palette, PenTool, Plug, Send, Share2, Star, TrendingUp, Users, Workflow, ArrowRightLeft, MonitorSmartphone } from "lucide-react";
 
 const sets = {
   hub: { center: Share2, chips: [Users, BarChart3, Mail, Workflow, Star] },
@@ -7,6 +7,10 @@ const sets = {
   web: { center: Globe, chips: [MonitorSmartphone, LayoutGrid, MousePointer2, BarChart3, Star] },
   mail: { center: Send, chips: [Mail, Users, BarChart3, Star, Workflow] },
   design: { center: PenTool, chips: [Palette, LayoutGrid, MousePointer2, MonitorSmartphone, Star] },
+  sales: { center: TrendingUp, chips: [Users, CalendarCheck, BarChart3, Mail, ListChecks] },
+  marketing: { center: Megaphone, chips: [Mail, Filter, Users, BarChart3, Workflow] },
+  automation: { center: Workflow, chips: [Bell, ListChecks, Users, Database, CalendarCheck] },
+  optimize: { center: Gauge, chips: [Database, Filter, BarChart3, Workflow, ListChecks] },
 } as const;
 
 const pos = [

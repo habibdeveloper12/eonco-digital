@@ -10,9 +10,9 @@ export const site = {
   // The live site is served on www (the bare domain redirects there), so
   // canonicals and the sitemap must use www too. No trailing slash.
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://takesolutiontoday.com").replace(/\/+$/, ""),
-  tagline: "HubSpot systems, websites and automation for growing teams",
+  tagline: "Smarter CRM systems for growing businesses.",
   description:
-    "Take Solution Today designs, builds and runs HubSpot systems for growing companies: CRM implementation, integrations, migrations, high-converting websites and outbound programs.",
+    "Take Solution Today helps businesses build, optimize, and automate their customer management and sales processes with HubSpot: CRM implementation, Sales and Marketing Hub, workflow automation, integrations, migrations and ongoing management.",
   email: "hello@takesolutiontoday.com",
   meetingsUrl: process.env.NEXT_PUBLIC_HUBSPOT_MEETINGS_URL || "https://meetings-na2.hubspot.com/habibur-rahman",
   // HubSpot account (the portal ID is public: it is in the tracking script URL).
@@ -22,7 +22,7 @@ export const site = {
     region: (process.env.HUBSPOT_REGION || "na2").trim(),
   },
   // Partner tier: set this to your real HubSpot partner tier before launch.
-  partnerLabel: "HubSpot Specialists",
+  partnerLabel: "HubSpot CRM & revenue operations",
   reviewSummary: { rating: 5, count: "[N]", platform: "HubSpot" },
   offices: [
     { region: "Head Office", lines: ["[Street address]", "[City, Postcode]"], phone: "[+00 000 000 000]" },

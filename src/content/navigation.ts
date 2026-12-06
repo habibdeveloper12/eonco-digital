@@ -1,3 +1,4 @@
+import { site } from "./site";
 import { caseStudies } from "./caseStudies";
 import { apps, industries as localIndustries, integrations, modules, posts as localPosts, themes as localThemes, type Industry, type Post, type Product } from "./misc";
 import { services as localServices, type Service } from "./services";
@@ -161,41 +162,48 @@ export const navigation = buildNavigation();
 
 export type FooterColumn = { title: string; links: { label: string; href: string }[]; extra?: { text: string; label: string; href: string } };
 
-export function buildFooterColumns(industries: Pick<Industry, "slug" | "name">[] = localIndustries): FooterColumn[] {
+/**
+ * Footer columns from the website content document: Services, Company,
+ * Resources, Connect. (The industries argument is kept for the layout's call.)
+ */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export function buildFooterColumns(_industries: Pick<Industry, "slug" | "name">[] = localIndustries): FooterColumn[] {
+  const linkedin = site.socials.find((x) => x.label === "LinkedIn")?.href ?? "https://www.linkedin.com/";
   return [
     {
-      title: "Our Top Services",
+      title: "Services",
       links: [
-        { label: "HubSpot Implementation", href: "/hubspot-onboarding" },
-        { label: "HubSpot Website Development", href: "/hubspot-website" },
-        { label: "Migration to HubSpot", href: "/hubspot-migration" },
-        { label: "Cold Email Outbound", href: "/cold-email-outbound" },
-        { label: "UI/UX Design", href: "/ui-ux-design" },
-      ],
-      extra: { text: "Need help with a theme or app?", label: "Visit Our Support Centre", href: "/contact" },
-    },
-    {
-      title: "Integration & Migration",
-      links: [
-        { label: "HubSpot Integrations", href: "/hubspot-integration" },
-        { label: "Salesforce to HubSpot", href: "/hubspot-migration" },
-        { label: "Zoho to HubSpot", href: "/hubspot-migration" },
-        { label: "EHR Integrations", href: "/industries/healthcare" },
-        { label: "WordPress to HubSpot", href: "/hubspot-website" },
-        { label: "AI Agent Development", href: "/ai-agent-development" },
+        { label: "HubSpot CRM Implementation", href: "/hubspot-crm-implementation" },
+        { label: "HubSpot Sales Hub", href: "/hubspot-sales-hub-implementation" },
+        { label: "HubSpot Marketing Hub", href: "/hubspot-marketing-hub-implementation" },
+        { label: "Workflow Automation", href: "/hubspot-workflow-automation" },
+        { label: "CRM Optimization", href: "/hubspot-crm-optimization" },
+        { label: "Integration & Migration", href: "/hubspot-integration" },
       ],
     },
-    { title: "Industries", links: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}` })) },
     {
-      title: "Quick Links",
+      title: "Company",
       links: [
         { label: "About Us", href: "/about" },
+        { label: "Our Process", href: "/#process" },
         { label: "Case Studies", href: "/case-studies" },
-        { label: "HubSpot Themes", href: "/hubspot-themes" },
+        { label: "Contact Us", href: "/contact" },
+      ],
+    },
+    {
+      title: "Resources",
+      links: [
         { label: "Blog", href: "/blog" },
-        { label: "Start a Project", href: "/start-a-project" },
-        { label: "Schedule a Meeting", href: "/schedule-meeting" },
-        { label: "Contact", href: "/contact" },
+        { label: "CRM Guides", href: "/blog" },
+        { label: "FAQs", href: "/#faq" },
+      ],
+    },
+    {
+      title: "Connect",
+      links: [
+        { label: "LinkedIn", href: linkedin },
+        { label: "Email", href: `mailto:${site.email}` },
+        { label: "Book a Consultation", href: "/schedule-meeting" },
       ],
     },
   ];

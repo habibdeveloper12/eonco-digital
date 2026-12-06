@@ -1,23 +1,18 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/home/Hero";
-import { WhoWeAre } from "@/components/home/WhoWeAre";
+import { FutureServices, ProblemSection, ProcessSection, SolutionSection, SolutionsGrid, TrustSection, WhoWeHelp, WhyChooseUs } from "@/components/home/HomeSections";
 import { ServicesStack } from "@/components/home/ServicesStack";
-import { WebsiteShowcase } from "@/components/home/WebsiteShowcase";
-import { Expertise } from "@/components/home/Expertise";
-import { ServicesPricing } from "@/components/home/ServicesPricing";
 import { FeaturedCases } from "@/components/home/FeaturedCases";
-import { Testimonials } from "@/components/home/Testimonials";
+import { WebsiteShowcase } from "@/components/home/WebsiteShowcase";
 import { ProductsCarousel } from "@/components/home/ProductsCarousel";
-import { WhyUs } from "@/components/home/WhyUs";
-import { LogoWall } from "@/components/home/LogoWall";
 import { HomeFaq } from "@/components/home/HomeFaq";
 import { ConsultCta } from "@/components/home/ConsultCta";
 import { getThemes } from "@/lib/cms";
-import { getFeaturedProjects, getSiteSettings, getTestimonials } from "@/lib/wordpress";
+import { getFeaturedProjects, getSiteSettings } from "@/lib/wordpress";
 
-const defaultTitle = "Take Solution Today | HubSpot Implementation, Integration & Website Agency";
+const defaultTitle = "Take Solution Today | HubSpot CRM Implementation, Automation & RevOps";
 const defaultDescription =
-  "HubSpot agency for growing teams in Australia, the US, the UK and Europe. CRM implementation from $2,000, integrations, migrations, HubSpot websites and outbound, built and supported by one team.";
+  "We help businesses build, optimize, and automate their customer management and sales processes with HubSpot: CRM implementation, Sales and Marketing Hub, workflow automation, integrations and ongoing management.";
 
 /** Title and description can be changed in WordPress → Settings → Company Details → Homepage. */
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,21 +30,29 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const revalidate = 300;
 
+/**
+ * Homepage, in the section order of the "Take Solutions Today Website Content"
+ * document: hero, trust, problem, solution, services, solutions, process, who we
+ * help, why choose us, case studies, future services, FAQ, final CTA (footer is
+ * in the layout). Website and theme work follow the case studies.
+ */
 export default async function Home() {
-  const [cases, testimonials, settings, themes] = await Promise.all([getFeaturedProjects(), getTestimonials(), getSiteSettings(), getThemes()]);
+  const [cases, settings, themes] = await Promise.all([getFeaturedProjects(), getSiteSettings(), getThemes()]);
   return (
     <>
-      <Hero label={settings.partnerLabel} lines={settings.home.heroLines} text={settings.home.heroText} />
-      <WhoWeAre figures={settings.stats} />
+      <Hero label={settings.partnerLabel} lines={settings.home.heroLines} text={settings.home.heroText || undefined} />
+      <TrustSection />
+      <ProblemSection />
+      <SolutionSection />
       <ServicesStack />
-      <WebsiteShowcase />
-      <Expertise />
-      <ServicesPricing />
+      <SolutionsGrid />
+      <ProcessSection />
+      <WhoWeHelp />
+      <WhyChooseUs />
       <FeaturedCases cases={cases} />
-      <Testimonials featured={testimonials.featured} list={testimonials.list} />
+      <WebsiteShowcase />
       <ProductsCarousel themes={themes} />
-      <WhyUs cards={settings.why} />
-      <LogoWall />
+      <FutureServices />
       <HomeFaq items={settings.home.faqs} />
       <ConsultCta />
     </>

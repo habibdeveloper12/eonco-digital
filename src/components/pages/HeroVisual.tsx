@@ -15,8 +15,8 @@ export function ServiceHeroVisual({ icon, label, image, imageAlt }: { icon: stri
       </div>
       {!image && (
         <div className="absolute bottom-6 left-6 rounded-[14px] bg-navy p-4 text-white shadow-card">
-          <p className="text-[12px] text-white/60">Typical go-live</p>
-          <p className="font-display text-[28px] font-medium">2 to 6 weeks</p>
+          <p className="text-[12px] text-white/60">Starts with</p>
+          <p className="font-display text-[22px] font-medium">A free consultation</p>
         </div>
       )}
     </div>

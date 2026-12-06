@@ -9,7 +9,7 @@ export const expertise = [
     title: "HubSpot Implementation",
     icon: "Rocket",
     text: "Portals set up around how you sell, market and serve, with clean data and reporting your team trusts from launch day.",
-    services: ["hubspot-onboarding", "hubspot-sales-hub-implementation", "hubspot-marketing-hub-implementation"],
+    services: ["hubspot-crm-implementation", "hubspot-sales-hub-implementation", "hubspot-marketing-hub-implementation"],
   },
   {
     title: "Integrations & Migrations",
@@ -45,7 +45,7 @@ export const expertise = [
 
 /** Services shown as tabs in the homepage "Services & Pricing" section. */
 const pricingSlugs = [
-  "hubspot-onboarding",
+  "hubspot-crm-implementation",
   "hubspot-integration",
   "hubspot-migration",
   "hubspot-website",

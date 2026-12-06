@@ -71,19 +71,8 @@ export default async function SlugPage({ params }: { params: Promise<{ slug: str
           url: `${site.url}/${s.slug}`,
           ...(s.image && { image: s.image }),
           provider: { "@id": `${site.url}/#organization` },
-          areaServed: ["Australia", "United States", "United Kingdom", "Europe"],
-          hasOfferCatalog: {
-            "@type": "OfferCatalog",
-            name: `${s.name} packages`,
-            itemListElement: s.packages
-              .filter((pk) => /\d/.test(pk.price))
-              .map((pk) => ({
-                "@type": "Offer",
-                name: pk.name,
-                description: pk.timeline,
-                priceSpecification: { "@type": "PriceSpecification", minPrice: Number(pk.price.replace(/[^0-9.]/g, "")), priceCurrency: "USD" },
-              })),
-          },
+          areaServed: ["United States", "United Kingdom", "Canada", "Australia"],
+          offers: { "@type": "Offer", priceSpecification: { "@type": "PriceSpecification", description: "Custom quotation based on scope" }, url: `${site.url}/start-a-project?service=${s.slug}` },
         }}
       />
       {s.faqs.length > 0 && <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />}

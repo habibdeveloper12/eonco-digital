@@ -1,3 +1,5 @@
+import { crmServices } from "./crmServices";
+
 export type ServiceGroup = "hubspot" | "digital";
 
 export type Service = {
@@ -26,6 +28,21 @@ export type Service = {
   imageAlt?: string;
   seo?: import("@/lib/wordpress").Seo;
   modified?: string;
+  /** Page-specific headings and calls to action (see content/crmServices.ts). Missing keys use the template defaults. */
+  copy?: {
+    heroCta?: string;
+    problemsTitle?: string;
+    problemsText?: string;
+    problemsClosing?: string;
+    typesTitle?: string;
+    typesText?: string;
+    processTitle?: string;
+    startingTitle?: string;
+    packagesTitle?: string;
+    closingTitle?: string;
+    closingText?: string;
+    closingCta?: string;
+  };
 };
 
 type Seed = Pick<Service, "slug" | "group" | "name" | "navLabel" | "icon" | "blurb" | "heroTitle" | "heroText" | "ctaLabel"> & {
@@ -140,36 +157,8 @@ function build(seed: Seed): Service {
 }
 
 export const services: Service[] = [
-  build({
-    slug: "hubspot-onboarding", group: "hubspot", name: "HubSpot Onboarding", navLabel: "HubSpot Onboarding", icon: "Rocket",
-    blurb: "Go live on HubSpot in weeks with a setup built around how your team really works.",
-    heroTitle: "HubSpot Onboarding Services: Live in 30 Days",
-    heroText: "We configure HubSpot around your sales, marketing and service process, migrate your data and train your team, so you launch with a system people use from day one.",
-    ctaLabel: "Start onboarding", focus: "HubSpot onboarding",
-    types: [
-      { title: "Marketing Hub Onboarding", text: "Forms, lists, email, campaigns, attribution and lead scoring." },
-      { title: "Sales Hub Onboarding", text: "Pipelines, sequences, quotes, playbooks and forecasting." },
-      { title: "Service Hub Onboarding", text: "Inbox, tickets, SLAs, knowledge base and feedback." },
-      { title: "Content Hub Onboarding", text: "Theme setup, templates, blog and website migration." },
-      { title: "Data Hub Onboarding", text: "Data sync, quality automation and datasets." },
-      { title: "Commerce Hub Onboarding", text: "Payments, invoices, subscriptions and quotes." },
-    ],
-  }),
-  build({
-    slug: "hubspot-integration", group: "hubspot", name: "HubSpot Integration", navLabel: "HubSpot Integrations", icon: "Plug",
-    blurb: "Connect HubSpot with the tools your team already uses for one source of truth.",
-    heroTitle: "HubSpot Integration Services for a Connected Stack",
-    heroText: "We connect HubSpot to your ERP, accounting, project management, EHR and ecommerce tools with native connectors, middleware or custom APIs, then monitor the sync so data stays clean.",
-    ctaLabel: "Connect your systems", focus: "a HubSpot integration",
-    types: [
-      { title: "CRM & ERP", text: "Two-way sync of companies, orders, products and invoices." },
-      { title: "Accounting & Billing", text: "Xero, QuickBooks, MYOB and Stripe payments into deals." },
-      { title: "Project Management", text: "Closed-won deals create projects and tasks automatically." },
-      { title: "Ecommerce", text: "Shopify and WooCommerce orders, carts and customers." },
-      { title: "Communication", text: "SMS, WhatsApp, calling and meeting tools logged to records." },
-      { title: "Custom API", text: "Bespoke middleware when no connector exists." },
-    ],
-  }),
+  // HubSpot CRM services from the website content document
+  ...crmServices,
   build({
     slug: "hubspot-migration", group: "hubspot", name: "HubSpot Migration", navLabel: "HubSpot Migrations", icon: "ArrowRightLeft",
     blurb: "Move to HubSpot safely with your data, assets and workflows intact.",
@@ -201,21 +190,6 @@ export const services: Service[] = [
     ],
   }),
   build({
-    slug: "hubspot-marketing-hub-implementation", group: "hubspot", name: "Marketing Hub Implementation", navLabel: "HubSpot Marketing Hub Implementation", icon: "Megaphone",
-    blurb: "Campaigns, lead scoring and attribution set up to prove marketing ROI.",
-    heroTitle: "Marketing Hub Implementation That Proves ROI",
-    heroText: "We set up forms, lifecycle stages, lead scoring, nurture workflows and attribution reporting so marketing can show exactly what it contributes to pipeline.",
-    ctaLabel: "Implement Marketing Hub", focus: "Marketing Hub implementation",
-    types: [
-      { title: "Lifecycle & Lead Scoring", text: "Clear MQL and SQL definitions agreed with sales." },
-      { title: "Email & Nurture", text: "Templates, sequences and behavioural workflows." },
-      { title: "Campaign Tracking", text: "UTMs, campaigns and multi-touch attribution." },
-      { title: "Ads & Social", text: "Ad accounts, audiences and social publishing." },
-      { title: "Forms & Landing Pages", text: "Progressive profiling and smart CTAs." },
-      { title: "Reporting", text: "Dashboards from first touch to revenue." },
-    ],
-  }),
-  build({
     slug: "hubspot-service-hub-implementation", group: "hubspot", name: "Service Hub Implementation", navLabel: "HubSpot Service Hub Implementation", icon: "Headset",
     blurb: "Tickets, SLAs and a help centre that make customers stay.",
     heroTitle: "Service Hub Implementation for Faster, Happier Support",
@@ -231,21 +205,6 @@ export const services: Service[] = [
     ],
   }),
   build({
-    slug: "hubspot-sales-hub-implementation", group: "hubspot", name: "Sales Hub Implementation", navLabel: "HubSpot Sales Hub Implementation", icon: "TrendingUp",
-    blurb: "Pipelines, sequences and forecasting your sales team will actually use.",
-    heroTitle: "Sales Hub Implementation Built Around How You Sell",
-    heroText: "We design deal pipelines, automate follow-up, configure quotes and forecasting, and give sales managers the visibility they need to coach and close.",
-    ctaLabel: "Implement Sales Hub", focus: "Sales Hub implementation",
-    types: [
-      { title: "Pipeline Design", text: "Stages and required fields that match your sales motion." },
-      { title: "Sequences & Playbooks", text: "Consistent outreach and discovery." },
-      { title: "Quotes & CPQ", text: "Products, pricing and e-signature." },
-      { title: "Forecasting", text: "Weighted forecasts managers can trust." },
-      { title: "Sales Automation", text: "Task creation, rotation and hand-offs." },
-      { title: "Sales Reporting", text: "Activity, conversion and velocity dashboards." },
-    ],
-  }),
-  build({
     slug: "hubspot-app-theme-development", group: "hubspot", name: "HubSpot App & Theme Development", navLabel: "HubSpot App & Theme Development", icon: "Code2",
     blurb: "Custom HubSpot apps, CRM cards and themes when out-of-the-box is not enough.",
     heroTitle: "Custom HubSpot App & Theme Development",
@@ -258,22 +217,6 @@ export const services: Service[] = [
       { title: "Marketplace Apps", text: "Public apps built to HubSpot listing standards." },
       { title: "CMS Themes", text: "Reusable, editor-friendly website themes." },
       { title: "Serverless Functions", text: "Back-end logic without your own servers." },
-    ],
-  }),
-  build({
-    slug: "hubspot-admin-and-technical-support", group: "hubspot", name: "HubSpot Admin & Technical Support", navLabel: "HubSpot Admin & Technical Support", icon: "LifeBuoy",
-    blurb: "An on-call HubSpot admin team for fixes, changes and continuous improvement.",
-    heroTitle: "HubSpot Admin & Technical Support on Demand",
-    heroText: "A dedicated team handles user management, workflow fixes, reporting requests, data clean-up and new feature rollouts, so your portal keeps improving month after month.",
-    ctaLabel: "Get admin support", focus: "HubSpot admin support",
-    prices: ["$750/mo", "$1,800/mo", "Custom"],
-    types: [
-      { title: "Portal Health Checks", text: "Quarterly audits with prioritised fixes." },
-      { title: "Workflow & Automation Fixes", text: "Broken or conflicting automation resolved." },
-      { title: "Reporting Requests", text: "New reports and dashboards on request." },
-      { title: "Data Hygiene", text: "Duplicates, formatting and enrichment." },
-      { title: "User Management", text: "Seats, permissions and teams." },
-      { title: "Feature Rollouts", text: "New HubSpot features tested and launched." },
     ],
   }),
   // Digital services
@@ -376,10 +319,10 @@ export const digitalServices = services.filter((s) => s.group === "digital");
 
 /** The six services shown in the homepage stacked-card section. */
 export const homeServices = [
-  { slug: "hubspot-onboarding", title: "HubSpot Implementation", text: "Build HubSpot the right way from day one. We design your CRM, pipelines, automation and reporting around how your business operates.", cta: "Implement HubSpot", art: "hub" },
-  { slug: "hubspot-integration", title: "HubSpot Integration", text: "Connect HubSpot with the tools your team already uses and create one source of truth across marketing, sales, service and operations.", cta: "Connect your systems", art: "plug" },
-  { slug: "hubspot-migration", title: "HubSpot Migrations", text: "Move to HubSpot smoothly. We migrate your data, assets, workflows and history so day-to-day operations keep running.", cta: "Plan your migration", art: "migrate" },
-  { slug: "hubspot-website", title: "HubSpot Websites", text: "High-performance websites that pair strong design and speed with a direct line into your HubSpot CRM.", cta: "Build a better website", art: "web" },
-  { slug: "cold-email-outbound", title: "Cold Email Outbound", text: "Start qualified conversations with targeted outbound campaigns, personalised messaging and reliable deliverability.", cta: "Start more conversations", art: "mail" },
-  { slug: "ui-ux-design", title: "UI/UX Design", text: "Design intuitive digital experiences that remove friction, improve usability and guide people toward meaningful action.", cta: "Design better experiences", art: "design" },
+  { slug: "hubspot-crm-implementation", title: "HubSpot CRM Implementation", text: "Start with a properly structured CRM built around your business. We configure your HubSpot account, organize customer records, create properties, establish pipelines, and set up essential processes.", cta: "Explore CRM Implementation", art: "hub" },
+  { slug: "hubspot-sales-hub-implementation", title: "HubSpot Sales Hub", text: "Create a more organized and efficient sales operation. We help configure deal pipelines, sales activities, task management, sequences, and reporting to give your team better control over the sales process.", cta: "Explore Sales Hub", art: "sales" },
+  { slug: "hubspot-marketing-hub-implementation", title: "HubSpot Marketing Hub", text: "Build more connected marketing processes and customer journeys. We help configure marketing tools, contact segmentation, email campaigns, lead nurturing, and automation based on your business requirements.", cta: "Explore Marketing Hub", art: "marketing" },
+  { slug: "hubspot-workflow-automation", title: "HubSpot Workflow Automation", text: "Spend less time on repetitive work and more time growing your business. We build workflows to automate lead assignment, notifications, follow-ups, internal processes, and other repetitive activities.", cta: "Explore Workflow Automation", art: "automation" },
+  { slug: "hubspot-crm-optimization", title: "HubSpot CRM Optimization", text: "Already using HubSpot? Make it work better. We review your existing setup, identify inefficiencies, improve CRM organization, optimize pipelines, and refine your processes.", cta: "Explore CRM Optimization", art: "optimize" },
+  { slug: "hubspot-integration", title: "HubSpot Integration & Migration", text: "Connect your business tools and bring your data together. We help integrate supported applications, migrate CRM records, organize data, and establish connected workflows across your business systems.", cta: "Explore Integrations & Migration", art: "plug" },
 ] as const;

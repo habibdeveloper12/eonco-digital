@@ -1,4 +1,5 @@
-import { CalendarDays, CheckCircle2, Clock, Video } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CalendarDays, CheckCircle2, Clock, Video } from "lucide-react";
 import { Button } from "../ui/Button";
 import { Eyebrow } from "../ui/Eyebrow";
 import { Reveal } from "../ui/Reveal";
@@ -47,7 +48,26 @@ function BookingVisual() {
   );
 }
 
-export function ConsultCta({ title = ["Ready to ", "Build the Engine", " Behind Your Growth?"] }: { title?: [string, string, string] }) {
+type Cta = { label: string; href: string };
+
+/**
+ * Closing call to action. Defaults are the "Final CTA" section of the website
+ * content document; service pages pass their own heading, text and button.
+ * `title` highlights its middle part in brand red; `heading` is plain text.
+ */
+export function ConsultCta({
+  title = ["Ready to ", "Make Your CRM", " Work Smarter?"],
+  heading,
+  text = "Let's build a system that helps your business manage customers, organize sales, automate operations, and move forward with confidence. Tell us where your business is today and what you want to improve. We'll help you identify the right next steps.",
+  primary = { label: "Book a Free Consultation", href: "/schedule-meeting" },
+  secondary = { label: "Contact Our Team", href: "/contact" },
+}: {
+  title?: [string, string, string];
+  heading?: string;
+  text?: string;
+  primary?: Cta;
+  secondary?: Cta | null;
+}) {
   return (
     <section className="bg-cloud py-[54px]">
       <div className="container-narrow gutter">
@@ -56,27 +76,35 @@ export function ConsultCta({ title = ["Ready to ", "Build the Engine", " Behind 
             <div>
               <Reveal>
                 <Eyebrow tone="dark" dot={false} className="text-white">
-                  Book consultation
+                  Free consultation
                 </Eyebrow>
               </Reveal>
               <Reveal delay={0.05}>
-                <h2 className="mt-4 max-w-[440px] font-display text-[32px] font-medium leading-[1.08] text-white sm:text-[37.45px]">
-                  {title[0]}
-                  <span className="text-brand">{title[1]}</span>
-                  {title[2]}
+                <h2 className="mt-4 max-w-[460px] font-display text-[32px] font-medium leading-[1.08] text-white sm:text-[37.45px]">
+                  {heading ?? (
+                    <>
+                      {title[0]}
+                      <span className="text-brand">{title[1]}</span>
+                      {title[2]}
+                    </>
+                  )}
                 </h2>
               </Reveal>
               <Reveal delay={0.1}>
-                <p className="mt-5 max-w-[449px] text-[18px] leading-[1.45] text-white/90">
-                  We build the systems underneath growth: CRM, websites, integrations and automation. Tell us where you are today and we will map the next three moves.
-                </p>
+                <p className="mt-5 max-w-[470px] text-[18px] leading-[1.5] text-white/85">{text}</p>
               </Reveal>
-              <Reveal delay={0.15} className="mt-10">
-                <Button href="/schedule-meeting">Book a call</Button>
+              <Reveal delay={0.15} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <Button href={primary.href}>{primary.label}</Button>
+                {secondary && (
+                  <Link href={secondary.href} className="group/s inline-flex items-center gap-2 text-[17px] font-medium text-white transition-colors hover:text-brand-100">
+                    {secondary.label}
+                    <ArrowRight className="size-4 transition-transform duration-200 group-hover/s:translate-x-[3px]" />
+                  </Link>
+                )}
               </Reveal>
-              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[16px] font-medium text-white">
+              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-medium text-white/90">
                 <span className="flex items-center gap-2">
-                  <CheckCircle2 className="size-4 text-brand" /> Takes 30 minutes
+                  <CheckCircle2 className="size-4 text-brand" /> No-obligation consultation
                 </span>
                 <span className="flex items-center gap-2">
                   <CheckCircle2 className="size-4 text-brand" /> Led by a HubSpot consultant

@@ -7,6 +7,7 @@ import type { Project } from "@/lib/wordpress";
 import { Eyebrow } from "../ui/Eyebrow";
 import { Reveal } from "../ui/Reveal";
 import { SplitText } from "../ui/SplitText";
+import { caseStudiesIntro } from "@/content/home";
 import { cn } from "../ui/cn";
 import { ProjectVisual } from "../pages/ProjectVisual";
 
@@ -107,16 +108,26 @@ export function FeaturedCases({ cases }: { cases: Project[] }) {
       <div className="container-x gutter">
         <div className="text-center">
           <Reveal>
-            <Eyebrow tone="dark">Featured case studies</Eyebrow>
+            <Eyebrow tone="dark">Case studies</Eyebrow>
           </Reveal>
-          <SplitText className="mt-4 font-display text-[34px] font-medium leading-[1.1] text-white sm:text-[44px]" lines={[{ text: "HubSpot Implementations" }, { text: "That Generated Real Results", accent: true }]} />
+          <SplitText className="mt-4 font-display text-[34px] font-medium leading-[1.1] text-white sm:text-[44px]" lines={[{ text: caseStudiesIntro.title[0] }, { text: caseStudiesIntro.title[1], accent: true }]} />
+          <Reveal delay={0.1}>
+            <p className="mx-auto mt-5 max-w-[640px] text-[17px] leading-[1.6] text-white/70">{caseStudiesIntro.text}</p>
+            <ul className="mx-auto mt-7 flex max-w-[760px] flex-wrap justify-center gap-2" aria-label="Case study categories">
+              {caseStudiesIntro.categories.map((c) => (
+                <li key={c} className="rounded-full border border-white/15 px-3.5 py-1.5 text-[13px] text-white/80">
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
 
         <div className="mt-6 space-y-12 lg:space-y-6">{rows(cases)}</div>
 
         <div className="mt-14 text-center">
           <Link href="/case-studies" className="inline-flex h-[55px] items-center rounded-full border border-white/30 px-10 text-[18px] font-medium text-white transition-colors hover:border-brand hover:bg-brand">
-            View all case studies
+            {caseStudiesIntro.cta}
           </Link>
         </div>
       </div>

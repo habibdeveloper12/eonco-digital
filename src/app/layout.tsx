@@ -80,7 +80,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 ...(settings.phone && { telephone: settings.phone }),
                 description: site.description,
                 slogan: "Growth runs on systems. We build them.",
-                areaServed: ["Australia", "United States", "United Kingdom", "Europe"].map((name) => ({ "@type": "Place", name })),
+                areaServed: ["United States", "United Kingdom", "Canada", "Australia"].map((name) => ({ "@type": "Place", name })),
                 knowsAbout: ["HubSpot", "CRM implementation", "Revenue operations", "HubSpot CMS", "CRM migration", "Marketing automation", "API integration", "UI/UX design"],
                 ...(sameAs.length && { sameAs }),
                 hasOfferCatalog: {
